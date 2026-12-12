@@ -1,0 +1,97 @@
+CALLER EXPOSURE PROBE (GitHub code search)
+Query date: 2026-12-11
+CAVEAT: GitHub code search is incomplete and capped at 1000 results per query, so every count below is a
+lower bound on PUBLIC exposure and says nothing about private use. Hits are not de-duplicated against vendored copies.
+
+== F1_statsforecast ==
+query: "ConformalIntervals(" language:Python
+total hits: 368; excluded (library repos incl. sktime, forks, author): 17
+unique repos with a verified call: 51
+repos by worst call (absent=default n_windows=2): absent=20, present_lt9=14, unparseable=17
+repos exposed (absent or n_windows<9): 34
+  repo-01: present_lt9
+  repo-02: unparseable
+  repo-03: present_lt9
+  repo-04: unparseable
+  repo-05: absent,unparseable
+  repo-06: unparseable
+  repo-07: absent,unparseable
+  repo-08: unparseable
+  repo-09: unparseable
+  repo-10: unparseable
+  repo-11: absent,unparseable
+  repo-12: absent,unparseable
+  repo-13: absent
+  repo-14: present_lt9,unparseable
+  repo-15: absent,unparseable
+  repo-16: unparseable
+  repo-17: absent,present_ge9,present_lt9
+  repo-18: absent
+  repo-19: unparseable
+  repo-20: absent,unparseable
+  repo-21: present_lt9
+  repo-22: absent
+  repo-23: unparseable
+  repo-24: unparseable
+  repo-25: unparseable
+  repo-26: present_lt9
+  repo-27: present_lt9
+  repo-28: unparseable
+  repo-29: absent,unparseable
+  repo-30: absent,unparseable
+  repo-31: unparseable
+  repo-32: absent,unparseable
+  repo-33: unparseable
+  repo-34: absent,unparseable
+  repo-35: absent,unparseable
+  repo-36: present_lt9
+  repo-37: absent
+  repo-38: present_lt9
+  repo-39: absent,unparseable
+  repo-40: absent,unparseable
+  repo-41: absent,unparseable
+  repo-42: absent,unparseable
+  repo-43: present_lt9
+  repo-44: unparseable
+  repo-45: present_lt9
+  repo-46: present_lt9
+  repo-47: present_lt9
+  repo-48: unparseable
+  repo-49: present_lt9
+  repo-50: unparseable
+  repo-51: present_lt9,unparseable
+
+== F2_mapie ==
+query: "allow_infinite_bounds=True" language:Python
+query: "allow_infinite_bounds = True" language:Python
+total hits: 41; excluded (library repos incl. sktime, forks, author): 12
+unique repos with a verified call: 16
+  repo-01: allow_infinite_bounds_True
+  repo-02: allow_infinite_bounds_True
+  repo-03: allow_infinite_bounds_True
+  repo-04: allow_infinite_bounds_True
+  repo-05: allow_infinite_bounds_True
+  repo-06: allow_infinite_bounds_True
+  repo-07: allow_infinite_bounds_True
+  repo-08: allow_infinite_bounds_True
+  repo-09: allow_infinite_bounds_True
+  repo-10: allow_infinite_bounds_True
+  repo-11: allow_infinite_bounds_True
+  repo-12: allow_infinite_bounds_True
+  repo-13: allow_infinite_bounds_True
+  repo-14: allow_infinite_bounds_True
+  repo-15: allow_infinite_bounds_True
+  repo-16: allow_infinite_bounds_True
+
+== F3_darts ==
+query: "ConformalNaiveModel(" language:Python
+query: "ConformalQRModel(" language:Python
+total hits: 18; excluded (library repos incl. sktime, forks, author): 10
+unique repos with a verified call: 6
+repos by class: cal_length_set=6
+  repo-01: cal_length_set
+  repo-02: cal_length_set
+  repo-03: cal_length_set
+  repo-04: cal_length_set
+  repo-05: cal_length_set
+  repo-06: cal_length_set

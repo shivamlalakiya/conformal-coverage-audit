@@ -1,0 +1,76 @@
+====================================================================================================
+LATEST-RELEASE BEHAVIOURAL CHECK  env=fc  date run: 2026-12-11  python 3.14.4  numpy 2.5.5
+A behavioural check of what the installed LATEST PyPI release does, not a source audit.
+Pinned-version results are quoted from the committed deposit outputs (file:line).
+====================================================================================================
+  installed statsforecast 2.1.1 (paper pin 2.1.1)
+  installed sktime 1.3.0 (paper pin 1.1.0)
+  installed river 0.27.0 (paper pin 0.25.0)
+  detail a1: ConformalIntervals() default n_windows=2; scores used m=2; interval 90 = [-0.7573, 3.7514]; required_rank(m,0.90)=None
+VERDICT [a1] statsforecast | pinned 2.1.1 | latest 2.1.1 | default n_windows=2, level 0.90: finite interval where no finite bound is valid | at pin: finite interval returned, 250/250 infeasible cells [probe_output_real_data_statsforecast.txt:24] | at latest: n_windows=2, m=2, finite=True, infeasible=True | => STILL PRESENT; the PyPI release equals the pin (fix #1246 merged upstream is not on PyPI, so not testable here)
+  detail a2: _add_conformal_distribution_intervals at n=20, level 90: upper cut lands at position 18.0500 of 20; required rank 19
+VERDICT [a2] statsforecast | pinned 2.1.1 | latest 2.1.1 | upper cut position at n=20 level 0.90 vs required rank 19 | at pin: pos=18.05, required 19 [probe_output_sf_unit_ledger.txt:59] | at latest: pos=18.0500, required 19 | => STILL PRESENT
+  detail c1: H=12, coverage 0.95, per-step score-set size [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38], level passed to np.quantile 0.995833; documented floor n>=239; interval all finite: True
+VERDICT [c1] sktime | pinned 1.1.0 | latest 1.3.0 | conformal_bonferroni: finite interval below the H/alpha-1 floor (H=12, 0.95) | at pin: floor 239 [probe_output_horizon_feasibility.txt:42]; finite at n=38 (finA 1.00) [probe_output_horizon_feasibility.txt:79] | at latest: floor 239; n=[27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]; finite=True | => STILL PRESENT
+  detail c2: conformal_bonferroni: n=14->level 0.966667, n=89->0.966667, method=linear | conformal: n=14->level 0.900000, n=89->0.900000, method=linear | empirical: levels [0.05, 0.95], method=linear (no n in the level)
+VERDICT [c2] sktime | pinned 1.1.0 | latest 1.3.0 | no (n+1) correction: level handed to numpy.quantile (linear) is independent of n | at pin: uncorrected level, linear interpolation (branch d) [probe_output_conformance_forecasting.txt:23] | at latest: level independent of n and equal to the raw (Bonferroni-divided) level | => STILL PRESENT
+  detail c3: spans of diag(offset=k) entries: {0: [1], 1: [2], 2: [3]}; step-1 forecast uses diag offset [1]
+VERDICT [c3] sktime | pinned 1.1.0 | latest 1.3.0 | step-h forecast calibrated on diag(offset=h), whose entries span h+1 steps | at pin: offset 1 -> 2-step residuals [probe_output_horizon_feasibility.txt:13] | at latest: spans {0: [1], 1: [2], 2: [3]}; step-1 forecast calibrated on diag offset [1] (span [2]) | => STILL PRESENT
+  detail f: RegressionJackknife n_cal=10, nominal 0.90: coverage 0.4505 (s.e. 0.0079, 4000 reps)
+VERDICT [f] river | pinned 0.25.0 | latest 0.27.0 | RegressionJackknife (P-squared streaming quantile) coverage at n_cal=10, nominal 0.90 | at pin: coverage 0.4505 [probe_output_sktime_river.txt:25] | at latest: coverage 0.4505 (s.e. 0.0079) | => STILL PRESENT
+VERDICT [e:numpy method='linear' (sktime, statsforecast, neuralforecast)] sktime | pinned 1.1.0 | latest 1.3.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch d, n=8 -> 7.300 [probe_output_conformance_forecasting.txt:23] | at latest: branch d, n=8 -> 7.300 | => STILL PRESENT
+VERDICT [e:statsforecast _oriented_index] statsforecast | pinned 2.1.1 | latest 2.1.1 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch b, n=8 -> 8.000 [probe_output_conformance_forecasting.txt:25] | at latest: branch b, n=8 -> 8.000 | => STILL PRESENT
+self-check OK: every defect id for this env has a verdict line
+
+====================================================================================================
+LATEST-RELEASE BEHAVIOURAL CHECK  env=dt  date run: 2026-12-11  python 3.14.4  numpy 2.5.5
+A behavioural check of what the installed LATEST PyPI release does, not a source audit.
+Pinned-version results are quoted from the committed deposit outputs (file:line).
+====================================================================================================
+  installed darts 0.48.1 (paper pin 0.46.1)
+  detail b: level 0.90 n=5   rank now 5  required ceil(c(n+1))=6 (>n, clamps to n)  | pin rank 5 need 6 [probe_output_darts.txt:11]
+  detail b: level 0.90 n=15  rank now 15  required ceil(c(n+1))=15  | pin rank 14 need 15 [probe_output_darts.txt:14]
+  detail b: level 0.90 n=20  rank now 19  required ceil(c(n+1))=19  | pin rank 19 need 19 [probe_output_darts.txt:15]
+  detail b: level 0.95 n=9   rank now 9  required ceil(c(n+1))=10 (>n, clamps to n)  | pin rank 9 need 10 [probe_output_darts.txt:22]
+  detail b: level 0.95 n=10  rank now 10  required ceil(c(n+1))=11 (>n, clamps to n)  | pin rank 10 need 11 [probe_output_darts.txt:23]
+  detail b: level 0.95 n=15  rank now 15  required ceil(c(n+1))=16 (>n, clamps to n)  | pin rank 15 need 16 [probe_output_darts.txt:24]
+  detail b: level 0.95 n=20  rank now 20  required ceil(c(n+1))=20  | pin rank 20 need 20 [probe_output_darts.txt:25]
+  detail b: level 0.95 n=30  rank now 30  required ceil(c(n+1))=30  | pin rank 29 need 30 [probe_output_darts.txt:26]
+  detail b: level 0.95 n=50  rank now 49  required ceil(c(n+1))=49  | pin rank 48 need 49 [probe_output_darts.txt:27]
+  detail b: level 0.77 n=10  rank now 9  required ceil(c(n+1))=9  | pin rank 8 need 9 [probe_output_darts.txt:43]
+  detail b: level 0.77 n=15  rank now 13  required ceil(c(n+1))=13  | pin rank 12 need 13 [probe_output_darts.txt:44]
+  detail b: level 0.77 n=20  rank now 17  required ceil(c(n+1))=17  | pin rank 16 need 17 [probe_output_darts.txt:45]
+  detail b: level 0.77 n=50  rank now 40  required ceil(c(n+1))=40  | pin rank 39 need 40 [probe_output_darts.txt:47]
+  detail b: level 0.90 n=30  rank now 28  required ceil(c(n+1))=28  | pin rank 28 need 28 [probe_output_darts.txt:16]
+VERDICT [b] darts | pinned 0.46.1 | latest 0.48.1 | ConformalNaiveModel delivered rank vs ceil(c(n+1)) at the paper's deficit cells | at pin: 7 of 10 feasible cells one rank short, e.g. 0.90 n=15 rank 14 vs 15 [probe_output_darts.txt:14] | at latest: 0 of 10 feasible cells short now (4 infeasible cells clamp to rank n, as at the pin) | => FIXED; fix is the finite-sample order statistic in conformal_models._conformal_quantile; but where ceil(c(n+1))>n it returns the sample maximum with no error (finite, silent)
+VERDICT [e:darts conformal_models._conformal_quantile (real code)] darts | pinned 0.46.1 | latest 0.48.1 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch d, n=8 -> 8.000 [probe_output_conformance_forecasting.txt:24] | at latest: branch b, n=8 -> 8.000 | => STILL PRESENT
+self-check OK: every defect id for this env has a verdict line
+
+====================================================================================================
+LATEST-RELEASE BEHAVIOURAL CHECK  env=tb  date run: 2026-12-11  python 3.14.4  numpy 1.26.4
+A behavioural check of what the installed LATEST PyPI release does, not a source audit.
+Pinned-version results are quoted from the committed deposit outputs (file:line).
+====================================================================================================
+  installed mapie 1.6.0 (paper pin 1.4.1)
+  installed crepes 0.9.1 (paper pin 0.9.1)
+  installed puncc 0.9.3 (paper pin 0.9.3)
+  installed torchcp 1.2.1 (paper pin 1.2.1)
+  installed nonconformist 2.1.0 (paper pin 2.1.0)
+  detail d: minimize_interval_width=False, allow_infinite_bounds=False -> raises ValueError: Number of samples of the score is too low, 1/confidence_level and 1/(1 - confidence_level)
+  detail d: minimize_interval_width=False, allow_infinite_bounds=True -> raises ValueError: The number of calibration samples (10) is too low to reach the requested level. The correc
+  detail d: minimize_interval_width=True, allow_infinite_bounds=False -> raises ValueError: Number of samples of the score is too low, 1/confidence_level and 1/(1 - confidence_level)
+  detail d: minimize_interval_width=True, allow_infinite_bounds=True -> raises ValueError: Interval width minimization cannot be used with a symmetrical conformity score function.
+VERDICT [d] mapie | pinned 1.4.1 | latest 1.6.0 | SplitConformalRegressor.predict_interval(allow_infinite_bounds=True), n=10, level 0.95 (default path) | at pin: finite (width 5.8683) [probe_output_mapie_clip_reachability.txt:29] | at latest: raises ValueError: The number of calibration samples (10) is too low to reach the requested level. The correc | => CHANGED; CHANGED = no longer a silent finite interval; the flag is still not honoured on this path
+VERDICT [e:crepes ConformalRegressor.predict_int] crepes | pinned 0.9.1 | latest 0.9.1 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch c, n=8 -> +inf [probe_output_conformance_tabular.txt:27] | at latest: branch c, n=8 -> +inf | => UNCHANGED
+VERDICT [e:puncc BaseCalibrator.compute_quantile] puncc | pinned 0.9.3 | latest 0.9.3 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch a, n=8 -> raises [probe_output_conformance_tabular.txt:28] | at latest: branch a, n=8 -> raises | => UNCHANGED
+VERDICT [e:torchcp calculate_conformal_value] torchcp | pinned 1.2.1 | latest 1.2.1 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch c, n=8 -> +inf [probe_output_conformance_tabular.txt:29] | at latest: branch c, n=8 -> +inf | => UNCHANGED
+VERDICT [e:mapie LAC quantiles [prefit/mean -> delegates]] mapie | pinned 1.4.1 | latest 1.6.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch a, n=8 -> raises [probe_output_conformance_tabular.txt:30] | at latest: branch a, n=8 -> raises | => UNCHANGED
+VERDICT [e:mapie LAC quantiles [cv=5/crossval -> count scale]] mapie | pinned 1.4.1 | latest 1.6.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch count, n=8 -> 8.100 [probe_output_conformance_tabular.txt:31] | at latest: branch count, n=8 -> 8.100 | => STILL PRESENT
+VERDICT [e:crepes ConformalPredictiveSystem.predict_int] crepes | pinned 0.9.1 | latest 0.9.1 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch c, n=8 -> +inf [probe_output_conformance_tabular.txt:33] | at latest: branch c, n=8 -> +inf | => UNCHANGED
+VERDICT [e:puncc api/utils.py quantile (shared utility)] puncc | pinned 0.9.3 | latest 0.9.3 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch d, n=8 -> 8.000 [probe_output_conformance_tabular.txt:34] | at latest: branch d, n=8 -> 8.000 | => STILL PRESENT
+VERDICT [e:nonconformist AbsErrorErrFunc.apply_inverse] nonconformist | pinned 2.1.0 | latest 2.1.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch b, n=8 -> 8.000 [probe_output_conformance_tabular.txt:35] | at latest: branch b, n=8 -> 8.000 | => STILL PRESENT
+VERDICT [e:mapie get_quantile] mapie | pinned 1.4.1 | latest 1.6.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch b, n=8 -> 8.000 [probe_output_conformance_tabular.txt:25] | at latest: branch a, n=8 -> raises | => FIXED
+VERDICT [e:mapie get_quantile [allow_infinite_bounds=True]] mapie | pinned 1.4.1 | latest 1.6.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch b, n=8 -> 8.000 [probe_output_conformance_tabular.txt:26] | at latest: branch c, n=8 -> +inf | => FIXED
+VERDICT [e:mapie _beta_optimize + get_quantile (composed)] mapie | pinned 1.4.1 | latest 1.6.0 | below-floor route n=8, level 0.90 (raise / +inf / finite) | at pin: branch b, n=8 -> 8.000 [probe_output_conformance_tabular.txt:32] | at latest: branch a, n=8 -> raises | => FIXED
+self-check OK: every defect id for this env has a verdict line
+
